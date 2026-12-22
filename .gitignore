@@ -1,0 +1,13 @@
+
+# Project SP - KiCad
+*.kicad_prl
+*.lck
+*.bak
+*.bck
+*-backups/
+_autosave-*
+.history/
+fp-info-cache
+
+# macOS
+.DS_Store
