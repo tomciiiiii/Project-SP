@@ -665,7 +665,7 @@
         "uuid": "158cac85-647c-4ea4-914b-ed271319bab5"
       }
     ],
-    "used_designators": "#PWR1-5,C1-2,D1-2,J1,R1-3,SW1",
+    "used_designators": "#PWR1-10,C1-6,D1-2,J1,R1-5,RV1,SW1,U1",
     "variants": []
   },
   "sheets": [
@@ -676,6 +676,10 @@
     [
       "1e5cdf45-2da9-4e7b-a8c4-23e70eea3185",
       "01_Input_Stage"
+    ],
+    [
+      "9bf227d0-0d31-4e12-81db-b7c4c1496700",
+      "02_Input_Gain"
     ]
   ],
   "text_variables": {},

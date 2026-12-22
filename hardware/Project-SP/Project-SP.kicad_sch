@@ -11,9 +11,19 @@
 		(company "tomcii")
 	)
 	(lib_symbols)
+	(wire
+		(pts
+			(xy 31.75 22.86) (xy 52.07 22.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba482530-219d-4dfb-9a6f-0880f068f527")
+	)
 	(sheet
-		(at 0 0)
-		(size 12.7 3.81)
+		(at 15.24 19.05)
+		(size 16.51 7.62)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -28,7 +38,7 @@
 		)
 		(uuid "1e5cdf45-2da9-4e7b-a8c4-23e70eea3185")
 		(property "Sheetname" "01_Input_Stage"
-			(at 0 -0.7116 0)
+			(at 15.24 18.3384 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -39,7 +49,7 @@
 			)
 		)
 		(property "Sheetfile" "01_Input_Stage.kicad_sch"
-			(at 0 4.3946 0)
+			(at 15.24 27.2546 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -49,10 +59,75 @@
 				(justify left top)
 			)
 		)
+		(pin "Protected_Out" output
+			(at 31.75 22.86 0)
+			(uuid "74c53d3f-7b3e-487d-bff3-57964e4cb59f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "Project-SP"
 				(path "/158cac85-647c-4ea4-914b-ed271319bab5"
 					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 52.07 19.05)
+		(size 17.78 7.62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9bf227d0-0d31-4e12-81db-b7c4c1496700")
+		(property "Sheetname" "02_Input_Gain"
+			(at 52.07 18.3384 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "02_Input_Gain.kicad_sch"
+			(at 52.07 27.2546 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "Gain_Ctrl_Out" output
+			(at 52.07 22.86 180)
+			(uuid "0a54a6c3-07fe-4bcb-a14e-7e041c3b59bd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "Project-SP"
+				(path "/158cac85-647c-4ea4-914b-ed271319bab5"
+					(page "3")
 				)
 			)
 		)
