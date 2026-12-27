@@ -27,13 +27,13 @@
 
 ## 3. Design Parameters
 
-| Parameter | Value |
-|---|---:|
-| Positive supply | +12 V |
-| Negative supply | -12 V |
-| Maximum intended input | +18 dBu |
-| R3 tolerance | ±1% |
-| R3 power rating | TBD |
+| Parameter |                 Value |
+| ---------------------- | --------------------: |
+| Positive supply |                 +12 V |
+| Negative supply |                 -12 V |
+| Maximum intended input |               +18 dBu |
+| R3 tolerance |                   ±1% |
+| R3 power rating | 1 W (preliminary)<br> |
 
 ## 4. Mathematical Verification
 
