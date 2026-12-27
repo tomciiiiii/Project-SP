@@ -801,6 +801,10 @@ R_{EQ,HIZ}=103 615,14938593Ω
 $$
 #### 4.9.3 Leakage-Induced DC Offset
 ![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20%26quot%3Bsystem-ui%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(26%2C%2028%2C%2031\)%22%20viewBox%3D%220%200%20360%20280%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20stroke%3D%22currentColor%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M170%2025%20V48%20M170%2098%20V140%20M170%20140%20V180%20M170%20230%20V255%20M170%20140%20H330%20M170%20140%20H62%20V175%20M62%20215%20V245%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%2273%22%20r%3D%2225%22%20stroke%3D%22%23E99138%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%22205%22%20r%3D%2225%22%20stroke%3D%22%23648de5%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M170%2056%20V89%20M163%2081%20L170%2089%20L177%2081%22%20stroke%3D%22%23E99138%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M170%20188%20V221%20M163%20213%20L170%20221%20L177%20213%22%20stroke%3D%22%23648de5%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2253%22%20y%3D%22175%22%20width%3D%2218%22%20height%3D%2240%22%2F%3E%3Cpath%20d%3D%22M50%20245%20H74%20M54%20250%20H70%20M58%20255%20H66%22%2F%3E%3Cpath%20d%3D%22M159%2025%20H181%20M159%20255%20H181%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%22140%22%20r%3D%223.5%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%20font-size%3D%2211%22%3E%3Ctext%20x%3D%22170%22%20y%3D%2214%22%20text-anchor%3D%22middle%22%3E%2B12VA%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%22273%22%20text-anchor%3D%22middle%22%3E%E2%88%9212VA%3C%2Ftext%3E%3Ctext%20x%3D%22205%22%20y%3D%2269%22%20fill%3D%22%23E99138%22%20font-weight%3D%22bold%22%3EI_R%2CD1%3C%2Ftext%3E%3Ctext%20x%3D%22205%22%20y%3D%2284%22%20fill%3D%22%23E99138%22%3E0.5%20%C2%B5A%3C%2Ftext%3E%3Ctext%20x%3D%22205%22%20y%3D%22201%22%20fill%3D%22%23648de5%22%20font-weight%3D%22bold%22%3EI_R%2CD2%3C%2Ftext%3E%3Ctext%20x%3D%22205%22%20y%3D%22216%22%20fill%3D%22%23648de5%22%3E0.2%20%C2%B5A%3C%2Ftext%3E%3Ctext%20x%3D%22330%22%20y%3D%22129%22%20text-anchor%3D%22end%22%3EProtected_Out%3C%2Ftext%3E%3Ctext%20x%3D%2243%22%20y%3D%22198%22%20text-anchor%3D%22end%22%3ER_EQ%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%22161%22%20fill%3D%22%23E99138%22%20text-anchor%3D%22middle%22%3EI_NET%20%3D%200.3%20%C2%B5A%3C%2Ftext%3E%3Ctext%20x%3D%2262%22%20y%3D%22273%22%20text-anchor%3D%22middle%22%3EGNDA%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
+Illustrative leakage mismatch of 0.3 µA.
+The following sensitivity calculation
+assumes a net leakage current of 0.5 µA.
+
 The DC offset at the protected input node
 depends on the difference between the
 reverse leakage currents of D1 and D2.
@@ -1850,6 +1854,10 @@ NOT APPROVED
 
 - Vishay BAT42 / BAT43 Datasheet
   https://www.vishay.com/docs/85660/bat42.pdf
+
+- Texas Instruments OPA134 / OPA2134 / OPA4134 Datasheet
+  https://www.ti.com/lit/ds/symlink/opa2134.pdf
+
 ---
 
 *Understanding before implementation.*
