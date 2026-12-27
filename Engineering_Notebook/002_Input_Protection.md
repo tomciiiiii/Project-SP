@@ -2,8 +2,9 @@
 
 **Project:** Project SP
 **Date:** 2026-12-27
-**Revision:** 0.1
-**Status:** Mathematical verification in progress
+**Revision:** 0.2
+**Status:** Preliminary mathematical analysis completed.
+            Experimental validation pending.
 
 ---
 ![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20%26quot%3Bsystem-ui%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(26%2C%2028%2C%2031\)%22%20viewBox%3D%220%200%20360%20245%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M20%20120%20H77%20M133%20120%20H335%22%2F%3E%3Crect%20x%3D%2277%22%20y%3D%22112%22%20width%3D%2256%22%20height%3D%2216%22%20stroke%3D%22%23E99138%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M208%20120%20V84%20M208%2060%20V27%22%2F%3E%3Cpath%20d%3D%22M208%20120%20V157%20M208%20181%20V216%22%2F%3E%3Cpath%20d%3D%22M197%2084%20L219%2084%20L208%2062%20Z%22%20fill%3D%22%23E99138%22%20stroke%3D%22%23E99138%22%2F%3E%3Cpath%20d%3D%22M197%20181%20L219%20181%20L208%20159%20Z%22%20fill%3D%22%23E99138%22%20stroke%3D%22%23E99138%22%2F%3E%3Cpath%20d%3D%22M195%2065%20V60%20H221%20V55%20M195%20162%20V157%20H221%20V152%22%20stroke%3D%22%23E99138%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M199%2027%20H217%20M199%20216%20H217%22%2F%3E%3Ccircle%20cx%3D%22208%22%20cy%3D%22120%22%20r%3D%223.5%22%20fill%3D%22currentColor%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%22120%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22335%22%20cy%3D%22120%22%20r%3D%222.5%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%20font-size%3D%2211%22%3E%3Ctext%20x%3D%2220%22%20y%3D%22104%22%3ESW1B%3C%2Ftext%3E%3Ctext%20x%3D%22105%22%20y%3D%2291%22%20text-anchor%3D%22middle%22%20fill%3D%22%23E99138%22%20font-weight%3D%22bold%22%3ER3%3C%2Ftext%3E%3Ctext%20x%3D%22105%22%20y%3D%22104%22%20text-anchor%3D%22middle%22%3E4.7%20k%CE%A9%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%2216%22%20text-anchor%3D%22middle%22%3E%2B12VA%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%22233%22%20text-anchor%3D%22middle%22%3E%E2%88%9212VA%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%2266%22%20fill%3D%22%23E99138%22%20font-weight%3D%22bold%22%3ED1%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%2280%22%3EBAT42%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22164%22%20fill%3D%22%23E99138%22%20font-weight%3D%22bold%22%3ED2%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22178%22%3EBAT42%3C%2Ftext%3E%3Ctext%20x%3D%22335%22%20y%3D%22104%22%20text-anchor%3D%22end%22%3EProtected_Out%3C%2Ftext%3E%3Ctext%20x%3D%22335%22%20y%3D%22138%22%20text-anchor%3D%22end%22%3ETo%20OPA2134%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
@@ -395,7 +396,7 @@ $$
 P_{R3,24V}=\frac{134,56}{4700}
 $$
 $$
-P_{R3,24V}=0,02862979W = 28,62979mV
+P_{R3,24V}=0,02862979W = 28,62979mW
 $$
 #### 4.6.2 48 V Fault Condition
 $$
@@ -444,7 +445,7 @@ $$
 P_{RATED,min}=\frac{269.65106}{0.5}
 $$
 $$
-P_{RATED,min}=134,825525
+P_{RATED,min}=539.30212mW
 $$
 ##### Candidate: 600 mW Resistor
 $$
@@ -650,7 +651,7 @@ $$
 V_{R,MARGIN}=V_{RRM}-V_{R,FAULT}
 $$
 $$
-V_{R,MARGIN}=-5,6
+V_{R,MARGIN}=5,6V
 $$
 #### 4.8.4 Reverse Voltage Utilization
 
@@ -799,16 +800,7 @@ $$
 R_{EQ,HIZ}=103 615,14938593Ω
 $$
 #### 4.9.3 Leakage-Induced DC Offset
-
-Perfectly matched leakage:
-![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20%26quot%3Bsystem-ui%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(26%2C%2028%2C%2031\)%22%20viewBox%3D%220%200%20340%20112%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20stroke%3D%22currentColor%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M170%208%20V49%20H310%20M170%2049%20V100%20M170%2049%20H72%20V61%20M72%2083%20V95%22%2F%3E%3Crect%20x%3D%2264%22%20y%3D%2261%22%20width%3D%2216%22%20height%3D%2222%22%2F%3E%3Cpath%20d%3D%22M61%2095%20H83%20M65%20100%20H79%20M69%20105%20H75%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%2249%22%20r%3D%223%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23E99138%22%20fill%3D%22none%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M147%208%20V39%20M142%2032%20L147%2039%20L152%2032%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23648de5%22%20stroke-width%3D%223%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M147%2058%20V99%20M142%2092%20L147%2099%20L152%2092%22%2F%3E%3C%2Fg%3E%3Cg%20font-size%3D%2211%22%20fill%3D%22currentColor%22%3E%3Ctext%20x%3D%22137%22%20y%3D%2218%22%20text-anchor%3D%22end%22%20fill%3D%22%23E99138%22%3EIR1%20%3D%200.5%20%C2%B5A%3C%2Ftext%3E%3Ctext%20x%3D%22137%22%20y%3D%2292%22%20text-anchor%3D%22end%22%20fill%3D%22%23648de5%22%3EIR2%20%3D%200.5%20%C2%B5A%3C%2Ftext%3E%3Ctext%20x%3D%22183%22%20y%3D%2217%22%3E%2B12VA%3C%2Ftext%3E%3Ctext%20x%3D%22183%22%20y%3D%22105%22%3E%E2%88%9212VA%3C%2Ftext%3E%3Ctext%20x%3D%2257%22%20y%3D%2277%22%20text-anchor%3D%22end%22%3EREQ%3C%2Ftext%3E%3Ctext%20x%3D%22310%22%20y%3D%2241%22%20text-anchor%3D%22end%22%3EProtected_Out%3C%2Ftext%3E%3Ctext%20x%3D%22245%22%20y%3D%2270%22%20text-anchor%3D%22middle%22%20fill%3D%22%23E99138%22%20font-weight%3D%22bold%22%3EINET%20%3D%200.0%20%C2%B5A%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
-
-Partial leakage mismatch:
-![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20%26quot%3Bsystem-ui%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(26%2C%2028%2C%2031\)%22%20viewBox%3D%220%200%20340%20112%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20stroke%3D%22currentColor%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M170%208%20V49%20H310%20M170%2049%20V100%20M170%2049%20H72%20V61%20M72%2083%20V95%22%2F%3E%3Crect%20x%3D%2264%22%20y%3D%2261%22%20width%3D%2216%22%20height%3D%2222%22%2F%3E%3Cpath%20d%3D%22M61%2095%20H83%20M65%20100%20H79%20M69%20105%20H75%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%2249%22%20r%3D%223%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23E99138%22%20fill%3D%22none%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M147%208%20V39%20M142%2032%20L147%2039%20L152%2032%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23648de5%22%20stroke-width%3D%221.2000000000000002%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M147%2058%20V99%20M142%2092%20L147%2099%20L152%2092%22%2F%3E%3C%2Fg%3E%3Cg%20font-size%3D%2211%22%20fill%3D%22currentColor%22%3E%3Ctext%20x%3D%22137%22%20y%3D%2218%22%20text-anchor%3D%22end%22%20fill%3D%22%23E99138%22%3EIR1%20%3D%200.5%20%C2%B5A%3C%2Ftext%3E%3Ctext%20x%3D%22137%22%20y%3D%2292%22%20text-anchor%3D%22end%22%20fill%3D%22%23648de5%22%3EIR2%20%3D%200.2%20%C2%B5A%3C%2Ftext%3E%3Ctext%20x%3D%22183%22%20y%3D%2217%22%3E%2B12VA%3C%2Ftext%3E%3Ctext%20x%3D%22183%22%20y%3D%22105%22%3E%E2%88%9212VA%3C%2Ftext%3E%3Ctext%20x%3D%2257%22%20y%3D%2277%22%20text-anchor%3D%22end%22%3EREQ%3C%2Ftext%3E%3Ctext%20x%3D%22310%22%20y%3D%2241%22%20text-anchor%3D%22end%22%3EProtected_Out%3C%2Ftext%3E%3Ctext%20x%3D%22245%22%20y%3D%2270%22%20text-anchor%3D%22middle%22%20fill%3D%22%23E99138%22%20font-weight%3D%22bold%22%3EINET%20%3D%200.3%20%C2%B5A%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
-
-Full assumed leakage mismatch:
-![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20%26quot%3Bsystem-ui%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(26%2C%2028%2C%2031\)%22%20viewBox%3D%220%200%20340%20112%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20stroke%3D%22currentColor%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M170%208%20V49%20H310%20M170%2049%20V100%20M170%2049%20H72%20V61%20M72%2083%20V95%22%2F%3E%3Crect%20x%3D%2264%22%20y%3D%2261%22%20width%3D%2216%22%20height%3D%2222%22%2F%3E%3Cpath%20d%3D%22M61%2095%20H83%20M65%20100%20H79%20M69%20105%20H75%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%2249%22%20r%3D%223%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23E99138%22%20fill%3D%22none%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M147%208%20V39%20M142%2032%20L147%2039%20L152%2032%22%2F%3E%3C%2Fg%3E%3Cg%20font-size%3D%2211%22%20fill%3D%22currentColor%22%3E%3Ctext%20x%3D%22137%22%20y%3D%2218%22%20text-anchor%3D%22end%22%20fill%3D%22%23E99138%22%3EIR1%20%3D%200.5%20%C2%B5A%3C%2Ftext%3E%3Ctext%20x%3D%22137%22%20y%3D%2292%22%20text-anchor%3D%22end%22%20fill%3D%22%23648de5%22%3EIR2%20%3D%200.0%20%C2%B5A%3C%2Ftext%3E%3Ctext%20x%3D%22183%22%20y%3D%2217%22%3E%2B12VA%3C%2Ftext%3E%3Ctext%20x%3D%22183%22%20y%3D%22105%22%3E%E2%88%9212VA%3C%2Ftext%3E%3Ctext%20x%3D%2257%22%20y%3D%2277%22%20text-anchor%3D%22end%22%3EREQ%3C%2Ftext%3E%3Ctext%20x%3D%22310%22%20y%3D%2241%22%20text-anchor%3D%22end%22%3EProtected_Out%3C%2Ftext%3E%3Ctext%20x%3D%22245%22%20y%3D%2270%22%20text-anchor%3D%22middle%22%20fill%3D%22%23E99138%22%20font-weight%3D%22bold%22%3EINET%20%3D%200.5%20%C2%B5A%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
-
+![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20%26quot%3Bsystem-ui%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(26%2C%2028%2C%2031\)%22%20viewBox%3D%220%200%20360%20280%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20stroke%3D%22currentColor%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M170%2025%20V48%20M170%2098%20V140%20M170%20140%20V180%20M170%20230%20V255%20M170%20140%20H330%20M170%20140%20H62%20V175%20M62%20215%20V245%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%2273%22%20r%3D%2225%22%20stroke%3D%22%23E99138%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%22205%22%20r%3D%2225%22%20stroke%3D%22%23648de5%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M170%2056%20V89%20M163%2081%20L170%2089%20L177%2081%22%20stroke%3D%22%23E99138%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M170%20188%20V221%20M163%20213%20L170%20221%20L177%20213%22%20stroke%3D%22%23648de5%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2253%22%20y%3D%22175%22%20width%3D%2218%22%20height%3D%2240%22%2F%3E%3Cpath%20d%3D%22M50%20245%20H74%20M54%20250%20H70%20M58%20255%20H66%22%2F%3E%3Cpath%20d%3D%22M159%2025%20H181%20M159%20255%20H181%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%22140%22%20r%3D%223.5%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%20font-size%3D%2211%22%3E%3Ctext%20x%3D%22170%22%20y%3D%2214%22%20text-anchor%3D%22middle%22%3E%2B12VA%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%22273%22%20text-anchor%3D%22middle%22%3E%E2%88%9212VA%3C%2Ftext%3E%3Ctext%20x%3D%22205%22%20y%3D%2269%22%20fill%3D%22%23E99138%22%20font-weight%3D%22bold%22%3EI_R%2CD1%3C%2Ftext%3E%3Ctext%20x%3D%22205%22%20y%3D%2284%22%20fill%3D%22%23E99138%22%3E0.5%20%C2%B5A%3C%2Ftext%3E%3Ctext%20x%3D%22205%22%20y%3D%22201%22%20fill%3D%22%23648de5%22%20font-weight%3D%22bold%22%3EI_R%2CD2%3C%2Ftext%3E%3Ctext%20x%3D%22205%22%20y%3D%22216%22%20fill%3D%22%23648de5%22%3E0.2%20%C2%B5A%3C%2Ftext%3E%3Ctext%20x%3D%22330%22%20y%3D%22129%22%20text-anchor%3D%22end%22%3EProtected_Out%3C%2Ftext%3E%3Ctext%20x%3D%2243%22%20y%3D%22198%22%20text-anchor%3D%22end%22%3ER_EQ%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%22161%22%20fill%3D%22%23E99138%22%20text-anchor%3D%22middle%22%3EI_NET%20%3D%200.3%20%C2%B5A%3C%2Ftext%3E%3Ctext%20x%3D%2262%22%20y%3D%22273%22%20text-anchor%3D%22middle%22%3EGNDA%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
 The DC offset at the protected input node
 depends on the difference between the
 reverse leakage currents of D1 and D2.
@@ -1014,7 +1006,7 @@ $$
 f_{c,LP}=\frac{1}{0,00000041}
 $$
 $$
-f_{c,LP}=2 419 904,95311892MHz
+f_{c,LP}=2 419 904,95311892Hz = 2.419905 MHz
 $$
 This simplified model assumes constant
 diode capacitance and ideal AC-grounded
@@ -1590,7 +1582,7 @@ K_{P,OFF}=
 \frac{P_{R3,OFF,48V}}{P_{RATED}}\cdot100\%
 $$
 $$
-K_{P,OFF}= 75,0000005 \%
+K_{P,OFF}= 82.52740 \%
 $$
 
 ##### 4.13.2.3 Required Resistor Power Rating
@@ -1774,21 +1766,90 @@ Final design validation remains pending.
 
 ## 5. Engineering Decisions
 
+### 5.1 Preliminary Component Selection
+
+| Reference | Component | Selected candidate |
+|---|---|---|
+| R3 | THT resistor | 4.7 kΩ / 1 W / ±1% |
+| D1 | Schottky diode | Vishay BAT42 |
+| D2 | Schottky diode | Vishay BAT42 |
+| VA | Analog supply | ±12 V |
+
+### 5.2 Resistor Selection
+
+The original 600 mW resistor candidate
+has been revised to 1 W based on the
+initial unpowered fault analysis.
+
+The preliminary power utilization
+criterion is 50%.
+
+- Powered worst-case: 28.79%
+- Unpowered initial worst-case: 49.52%
+
+Temperature derating and pulse capability
+remain subject to verification.
+
+### 5.3 Protection Diode Selection
+
+The BAT42 remains a preliminary candidate
+for the nominal ±12 V protection topology.
+
+The evaluated ±15 V configuration is
+rejected for this diode due to insufficient
+reverse voltage capability.
+
+### 5.4 Open Engineering Issues
+
+- Operational amplifier common-mode range
+- Absolute maximum input voltage and current
+- Diode leakage and nonlinear distortion
+- Supply rail injection
+- Unpowered circuit back-powering
+- Resistor derating and pulse capability
+- Input coupling capacitor fault behaviour
+- Actual source impedance and noise
+- Supply transient behaviour
+
+### 5.5 Design Approval Status
+
+Preliminary mathematical analysis:
+COMPLETED
+
+Final component selection:
+PENDING
+
+Experimental verification:
+PENDING
+
+Hardware release:
+NOT APPROVED
+
 ## 6. Experimental Verification
 
 - [x] Initial schematic
-- [x] Datasheet review
-- [x] Mathematical verification
-- [x] Worst-case analysis
-- [ ] Simulation
-- [ ] Prototype
-- [ ] Measurements
+- [x] BAT42 datasheet review
+- [x] Preliminary mathematical analysis
+- [x] Preliminary tolerance analysis
+- [ ] Documentation corrections
+- [ ] OPA2134 compatibility verification
+- [ ] Specific resistor datasheet verification
+- [ ] SPICE simulation
+- [ ] Positive and negative clamp measurements
+- [ ] DC offset and leakage measurements
+- [ ] Frequency response measurement
+- [ ] Noise and THD+N measurement
+- [ ] Powered fault verification
+- [ ] Unpowered fault verification
+- [ ] Supply rail injection measurement
+- [ ] Temperature verification
+- [ ] Prototype validation
+- [ ] Final engineering approval
 
 ## 7. References
 
 - Vishay BAT42 / BAT43 Datasheet
   https://www.vishay.com/docs/85660/bat42.pdf
-
 ---
 
 *Understanding before implementation.*
