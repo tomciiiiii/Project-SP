@@ -402,7 +402,553 @@ operation outside the common-mode range.
 The datasheet minimum is used as a
 reference condition and has not been
 verified for the actual ±12 V circuit.
+
+$$
+\boxed{V_{S,NOM}=24\ \mathrm{V}}
+$$
+
+$$
+\boxed{V_{S,MIN}=22.8\ \mathrm{V}}
+$$
+
+$$
+\boxed{V_{S,MAX}=25.2\ \mathrm{V}}
+$$
+
+$$
+\boxed{K_{VS}=70\%}
+$$
+
+$$
+\boxed{A_{OL,MIN}\approx158489.31924611}
+$$
+
+$$
+\boxed{A_{CL,MIN}\approx0.999993690466}
+$$
+
+$$
+\boxed{K_{ERR,MIN}\approx0.000630953363\%}
+$$
+
+$$
+\boxed{\Delta V_{MIN}\approx54.93054744\ \mu\mathrm{V}}
+$$
+
+$$
+\boxed{K_{\Delta V}\approx6.30953994}
+$$
+
+#### 4.2.5 Engineering Evaluation
+
+The maximum assumed total supply voltage
+is 25.2 V, corresponding to 70% of the
+36 V supply voltage limit.
+
+The remaining voltage margin is:
+
+$$
+V_{S,MARGIN}=36-25.2
+$$
+
+$$
+\boxed{V_{S,MARGIN}=10.8\ \mathrm{V}}
+$$
+
+The preliminary supply voltage analysis
+does not indicate a supply voltage
+rating violation.
+
+However, input common-mode voltage
+and output voltage swing must be
+evaluated independently.
+
+The finite open-loop gain comparison
+produces the following results:
+
+| Parameter | Typical gain | Minimum gain |
+|---|---:|---:|
+| Open-loop gain | 120 dB | 104 dB |
+| Relative gain error | 1 ppm | 6.31 ppm |
+| Output voltage error | 8.706 µV | 54.931 µV |
+
+The calculated output voltage error
+increases by a factor of approximately
+6.31 when the minimum datasheet
+open-loop gain is considered.
+
+Intermediate rounding is avoided
+to preserve numerical accuracy.
+
+These results represent a simplified
+static linear model and do not include:
+
+- Input offset voltage
+- Input bias current
+- Frequency-dependent open-loop gain
+- Temperature-dependent behaviour
+- Common-mode limitations
+- Output voltage swing limitations
+- Supply rail transients
+
+The datasheet reference conditions
+have not yet been verified for the
+actual ±12 V implementation.
+
+Preliminary mathematical verification
+completed.
+
+Final component approval remains pending.
 ### 4.3 Input Common-Mode Voltage Analysis
+![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20%26quot%3Bsystem-ui%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(26%2C%2028%2C%2031\)%22%20viewBox%3D%220%200%20360%20205%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M140%2036%20V144%20L253%2090%20Z%22%2F%3E%3Cpath%20d%3D%22M30%2063%20H140%22%20stroke%3D%22%23E99138%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M30%20117%20H140%22%20stroke%3D%22%23648de5%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M253%2090%20H337%22%2F%3E%3Cpath%20d%3D%22M185%2057%20V15%20M185%20123%20V169%22%2F%3E%3Cpath%20d%3D%22M96%2068%20V112%20M91%2075%20L96%2068%20L101%2075%20M91%20105%20L96%20112%20L101%20105%22%20stroke%3D%22%23949494%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2263%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22117%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%20font-size%3D%2212%22%3E%3Ctext%20x%3D%22150%22%20y%3D%2269%22%20font-size%3D%2218%22%3E%2B%3C%2Ftext%3E%3Ctext%20x%3D%22150%22%20y%3D%22123%22%20font-size%3D%2218%22%3E%E2%88%92%3C%2Ftext%3E%3Ctext%20x%3D%22185%22%20y%3D%2294%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%3EOPA2134%3C%2Ftext%3E%3Ctext%20x%3D%2230%22%20y%3D%2250%22%20fill%3D%22%23E99138%22%3EV%2B%3C%2Ftext%3E%3Ctext%20x%3D%2230%22%20y%3D%22105%22%20fill%3D%22%23648de5%22%3EV%E2%88%92%3C%2Ftext%3E%3Ctext%20x%3D%2287%22%20y%3D%2294%22%20text-anchor%3D%22end%22%20font-size%3D%2210%22%3EV_DIFF%3C%2Ftext%3E%3Ctext%20x%3D%22185%22%20y%3D%2210%22%20text-anchor%3D%22middle%22%3E%2B12VA%3C%2Ftext%3E%3Ctext%20x%3D%22185%22%20y%3D%22184%22%20text-anchor%3D%22middle%22%3E%E2%88%9212VA%3C%2Ftext%3E%3Ctext%20x%3D%22335%22%20y%3D%2278%22%20text-anchor%3D%22end%22%3EV_OUT%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
+
+#### 4.3.1 Common-Mode Voltage Theory
+
+The differential input voltage is defined as:
+
+$$
+V_{DIFF}=V_+-V_-
+$$
+
+The common-mode input voltage is defined as:
+
+$$
+V_{CM}=\frac{V_++V_-}{2}
+$$
+
+For a voltage follower operating within
+its linear operating region:
+
+$$
+V_+=V_{IN}
+$$
+
+$$
+V_-=V_{OUT}\approx V_{IN}
+$$
+
+Therefore:
+
+$$
+\boxed{V_{CM}\approx V_{IN}}
+$$
+
+A small differential input voltage does
+not necessarily indicate that the
+operational amplifier is operating
+within its common-mode voltage range.
+
+#### 4.3.2 Datasheet Common-Mode Voltage Limits
+
+According to the Texas Instruments
+SBOS058B datasheet, Section 5.7:
+
+| Parameter | Value |
+|---|---:|
+| Lower common-mode limit | VEE + 2.5 V |
+| Upper common-mode limit | VCC - 3.5 V |
+| Typical range at ±15 V | ±13 V |
+
+The rail-relative common-mode limits
+are applied to the ±12 V configuration
+as a preliminary engineering model.
+
+The actual operating range at ±12 V
+requires further verification.
+
+#### 4.3.3 Nominal Common-Mode Range
+
+##### 4.3.3.1 Lower Common-Mode Limit
+
+$$
+V_{CM,LOW,NOM}=V_{EE}+2.5
+$$
+$$
+V_{CM,LOW,NOM}=-12+2.5
+$$
+$$
+V_{CM,LOW,NOM}=-9.5 \ \mathrm{V}
+$$
+
+##### 4.3.3.2 Upper Common-Mode Limit
+
+$$
+V_{CM,HIGH,NOM}=V_{CC}-3.5
+$$
+$$
+V_{CM,HIGH,NOM}=12-3.5
+$$
+$$
+V_{CM,HIGH,NOM}=8.5 \ \mathrm{V}
+$$
+
+##### 4.3.3.3 Common-Mode Window
+
+$$
+V_{CM,WINDOW}=
+V_{CM,HIGH,NOM}-V_{CM,LOW,NOM}
+$$
+$$
+V_{CM,WINDOW}=18 \ \mathrm{V}
+$$
+
+##### 4.3.3.4 Common-Mode Window Center
+
+$$
+V_{CM,CENTER}=
+\frac{V_{CM,HIGH,NOM}+V_{CM,LOW,NOM}}{2}
+$$
+$$
+V_{CM,CENTER}=-0.5 \ \mathrm{V}
+$$
+
+#### 4.3.4 Maximum Input Signal Compatibility
+
+The maximum intended sinusoidal peak
+voltage is inherited from BRICK 002.
+
+$$
+V_{PK}=8.70596\ \mathrm{V}
+$$
+
+The full intended input amplitude is
+used for preliminary analysis.
+
+Input attenuation, DC offset and
+frequency-dependent effects are
+excluded at this stage.
+
+##### 4.3.4.1 Positive Common-Mode Margin
+
+$$
+M_{CM,+}=V_{CM,HIGH,NOM}-V_{PK}
+$$
+$$
+M_{CM,+}=-0,20596 \ \mathrm{V}
+$$
+
+##### 4.3.4.2 Negative Common-Mode Margin
+
+$$
+M_{CM,-}=-V_{PK}-V_{CM,LOW,NOM}
+$$
+$$
+M_{CM,-}= 0,79404 \ \mathrm{V}
+$$
+
+A negative margin indicates that the
+intended input signal exceeds the
+evaluated common-mode boundary.
+
+#### 4.3.5 Worst-Case Supply Voltage Analysis
+
+The preliminary supply tolerance
+is assumed to be ±5%.
+
+$$
+V_{CC,MIN}=11.4\ \mathrm{V}
+$$
+
+$$
+V_{EE,WC}=-11.4\ \mathrm{V}
+$$
+
+##### 4.3.5.1 Worst-Case Common-Mode Limits
+
+$$
+V_{CM,LOW,WC}=-11.4+2.5
+$$
+$$
+V_{CM,LOW,WC}=-8,9 \ \mathrm{V}
+$$
+
+$$
+V_{CM,HIGH,WC}=11.4-3.5
+$$
+$$
+V_{CM,HIGH,WC}=7.9 \ \mathrm{V}
+$$
+
+##### 4.3.5.2 Worst-Case Common-Mode Margins
+
+$$
+M_{CM,+,WC}=V_{CM,HIGH,WC}-V_{PK}
+$$
+$$
+M_{CM,+,WC}=-0,80596 \ \mathrm{V}
+$$
+
+$$
+M_{CM,-,WC}=-V_{PK}-V_{CM,LOW,WC}
+$$
+$$
+M_{CM,-,WC}=0,19404 \ \mathrm {V}
+$$
+
+This model evaluates supply voltage
+tolerance only.
+
+Temperature variation, device variation,
+DC offset and supply transients require
+separate consideration.
+
+#### 4.3.6 Maximum Permissible Input Level
+
+For a symmetrical sinusoidal signal
+without DC offset:
+
+$$
+V_{PK,CM}=
+\min(V_{CM,HIGH},|V_{CM,LOW}|)
+$$
+$$
+V_{PK,CM-NOM}= 8.5 \ \mathrm{V}
+$$
+
+$$
+V_{PK,CM-WC}= 7.9 \ \mathrm{V}
+$$
+
+The corresponding RMS voltage is:
+
+$$
+V_{RMS,CM-NOM}=\frac{V_{PK,CM-NOM}}{\sqrt{2}}
+$$
+$$
+V_{RMS,CM-NOM}=6,01040764 \ \mathrm{V}
+$$
+$$
+V_{RMS,CM-WC}=\frac{V_{PK,CM-WC}}{\sqrt{2}}
+$$
+$$
+V_{RMS,CM-WC}=5,58614357 \ \mathrm {V}
+$$
+
+The equivalent input level is:
+##### 4.3.6.1 Nominal Input Level Limit
+$$
+L_{CM-NOM}=20\log_{10}
+\left(\frac{V_{RMS,CM-NOM}}{0.775}\right)
+$$
+$$
+L_{CM-NOM}=20\log_{10}
+\left(7,7553647\right)
+$$
+$$
+L_{CM-NOM}=17,79204451 \ \mathrm{dBu}
+$$
+
+##### 4.3.6.2 Worst-Case Input Level Limit
+$$
+L_{CM-WC}=20\log_{10}
+\left(\frac{V_{RMS,CM-WC}}{0.775}\right)
+$$
+$$
+L_{CM-WC}=20\log_{10}
+\left(7,20792719\right)
+$$
+$$
+L_{CM-WC}=17,15620782 \ \mathrm{dBu}
+$$
+
+
+
+
+The calculated input levels represent
+theoretical common-mode boundaries.
+
+They do not represent guaranteed
+distortion-free operating levels.
+
+#### 4.3.7 Minimum Required Supply Voltage
+
+##### 4.3.7.1 Positive Supply Requirement
+
+$$
+V_{CC,REQ}=V_{PK}+3.5
+$$
+$$
+V_{CC,REQ}=12,20596 \ \mathrm{V}
+$$
+
+##### 4.3.7.2 Negative Supply Requirement
+
+$$
+|V_{EE,REQ}|=V_{PK}+2.5
+$$
+$$
+|V_{EE,REQ}|=11,20596 \ \mathrm {V}
+$$
+
+##### 4.3.7.3 Symmetrical Supply Requirement
+
+$$
+V_{RAIL,REQ}=
+\max(V_{CC,REQ},|V_{EE,REQ}|)
+$$
+$$V_{RAIL,REQ} = \max(12,20596\ \mathrm{V}, \ 11,20596\ \mathrm{V}) = \mathbf{12,20596\ \mathrm{V}}
+$$
+
+##### 4.3.7.4 Supply Tolerance Compensation
+
+$$
+V_{RAIL,NOM,REQ}=
+\frac{V_{RAIL,REQ}}{0.95}
+$$
+$$
+V_{RAIL,NOM,REQ}=12,84837895 \ \mathrm{V}
+$$
+
+The calculated supply requirement
+represents a preliminary theoretical
+minimum without additional headroom.
+
+Final supply voltage selection must
+also account for:
+
+- Output voltage swing
+- External protection diode ratings
+- Supply transients
+- Temperature-dependent behaviour
+- Input DC offset
+- Required distortion performance
+- Additional engineering margin
+
+Final supply voltage selection
+remains pending.
+
+$$
+\boxed{V_{CM,LOW,NOM}=-9.5\ \mathrm V}
+$$
+
+$$
+\boxed{V_{CM,HIGH,NOM}=8.5\ \mathrm V}
+$$
+
+$$
+\boxed{V_{CM,WINDOW}=18\ \mathrm V}
+$$
+
+$$
+\boxed{V_{CM,CENTER}=-0.5\ \mathrm V}
+$$
+
+$$
+\boxed{M_{CM,+}=-0.20596\ \mathrm V}
+$$
+
+$$
+\boxed{M_{CM,-}=0.79404\ \mathrm V}
+$$
+
+$$
+\boxed{V_{CM,LOW,WC}=-8.9\ \mathrm V}
+$$
+
+$$
+\boxed{V_{CM,HIGH,WC}=7.9\ \mathrm V}
+$$
+
+$$
+\boxed{M_{CM,+,WC}=-0.80596\ \mathrm V}
+$$
+
+$$
+\boxed{M_{CM,-,WC}=0.19404\ \mathrm V}
+$$
+
+$$
+\boxed{V_{RMS,CM,NOM}\approx6.01040764\ \mathrm V}
+$$
+
+$$
+\boxed{L_{CM,NOM}\approx17.79204451\ \mathrm{dBu}}
+$$
+
+$$
+\boxed{V_{RMS,CM,WC}\approx5.58614357\ \mathrm V}
+$$
+
+$$
+\boxed{L_{CM,WC}\approx17.15620782\ \mathrm{dBu}}
+$$
+
+$$
+\boxed{V_{CC,REQ}=12.20596\ \mathrm V}
+$$
+
+$$
+\boxed{|V_{EE,REQ}|=11.20596\ \mathrm V}
+$$
+
+$$
+\boxed{V_{RAIL,REQ}=12.20596\ \mathrm V}
+$$
+
+$$
+\boxed{V_{RAIL,NOM,REQ}\approx12.84837895\ \mathrm V}
+$$
+
+#### 4.3.8 Engineering Evaluation
+
+The preliminary common-mode analysis
+indicates that the nominal ±12 V supply
+does not satisfy the intended +18 dBu
+sinusoidal input requirement.
+
+| Parameter | Nominal | Worst-case |
+|---|---:|---:|
+| Lower CM limit | -9.5 V | -8.9 V |
+| Upper CM limit | +8.5 V | +7.9 V |
+| CM window | 18 V | 16.8 V |
+| CM center | -0.5 V | -0.5 V |
+| Positive margin | -205.96 mV | -805.96 mV |
+| Negative margin | +794.04 mV | +194.04 mV |
+| Input level boundary | +17.792 dBu | +17.156 dBu |
+
+The positive common-mode boundary
+is the limiting condition.
+
+The calculated minimum nominal
+symmetrical supply voltage, including
+the assumed ±5% supply tolerance,
+is approximately ±12.84838 V.
+
+This value represents a theoretical
+minimum without additional headroom.
+
+The following engineering alternatives
+remain open:
+
+- Increased analog supply voltage
+- Reduced input amplitude before buffering
+- Alternative operational amplifier
+- Revised maximum input level specification
+
+The existing gain control potentiometer
+is located after the voltage follower.
+
+Therefore, potentiometer attenuation
+cannot resolve input common-mode
+limitations of the voltage follower.
+
+Further verification is required:
+
+- Common-mode range at actual supply voltage
+- Output voltage swing
+- Input DC offset
+- Temperature-dependent behaviour
+- External protection diode compatibility
+- Supply rail transients
+- Required distortion performance
+- Additional engineering headroom
+
+Preliminary mathematical analysis completed.
+
+The current supply configuration does
+not satisfy the evaluated model.
+
+Final hardware decision remains pending.
 ### 4.4 Output Voltage Swing
 ### 4.5 Input Bias Current and DC Offset
 ### 4.6 Input Impedance Analysis
