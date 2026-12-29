@@ -2,7 +2,7 @@
 
 **Project:** Project SP
 **Date:** 2026-12-25
-**Revision:** 0.1
+**Revision:** 1.1
 **Status:** Mathematical verification in progress
 
 ---

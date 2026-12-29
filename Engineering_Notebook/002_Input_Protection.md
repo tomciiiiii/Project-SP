@@ -2,7 +2,7 @@
 
 **Project:** Project SP
 **Date:** 2026-12-27
-**Revision:** 0.2
+**Revision:** 1.2
 **Status:** Preliminary mathematical analysis completed.
             Experimental validation pending.
 
