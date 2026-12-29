@@ -1505,6 +1505,525 @@ completed.
 Final component and supply voltage
 approval remains pending.
 ### 4.5 Input Bias Current and DC Offset
+
+#### 4.5.1 Input Bias Current Theory
+![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20%26quot%3Bsystem-ui%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(26%2C%2028%2C%2031\)%22%20viewBox%3D%220%200%20350%20215%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M25%2065%20H49%20M100%2065%20H174%20M174%2037%20V137%20L264%2087%20Z%20M264%2087%20H326%22%2F%3E%3Crect%20x%3D%2249%22%20y%3D%2257%22%20width%3D%2251%22%20height%3D%2216%22%2F%3E%3Cpath%20d%3D%22M125%2065%20V112%20M125%20160%20V183%22%2F%3E%3Crect%20x%3D%22117%22%20y%3D%22112%22%20width%3D%2216%22%20height%3D%2248%22%20stroke%3D%22%23E99138%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M111%20183%20H139%20M116%20189%20H134%20M121%20195%20H129%22%2F%3E%3Cpath%20d%3D%22M288%2087%20V153%20H159%20V110%20H174%22%2F%3E%3Cpath%20d%3D%22M137%2049%20H169%20M162%2044%20L169%2049%20L162%2054%22%20stroke%3D%22%23E99138%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%2265%22%20r%3D%223%22%20fill%3D%22currentColor%22%2F%3E%3Ccircle%20cx%3D%22288%22%20cy%3D%2287%22%20r%3D%223%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%20font-size%3D%2211%22%3E%3Ctext%20x%3D%2225%22%20y%3D%2235%22%3EV_IN%3C%2Ftext%3E%3Ctext%20x%3D%2274%22%20y%3D%2249%22%20text-anchor%3D%22middle%22%3ER3%3C%2Ftext%3E%3Ctext%20x%3D%2274%22%20y%3D%2287%22%20text-anchor%3D%22middle%22%3E4.7%20k%CE%A9%3C%2Ftext%3E%3Ctext%20x%3D%22153%22%20y%3D%2238%22%20text-anchor%3D%22middle%22%20fill%3D%22%23E99138%22%3EI_B%2B%3C%2Ftext%3E%3Ctext%20x%3D%22107%22%20y%3D%22128%22%20text-anchor%3D%22end%22%20fill%3D%22%23E99138%22%3ER5%3C%2Ftext%3E%3Ctext%20x%3D%22107%22%20y%3D%22145%22%20text-anchor%3D%22end%22%3E10%20M%CE%A9%3C%2Ftext%3E%3Ctext%20x%3D%22181%22%20y%3D%2270%22%20font-size%3D%2216%22%3E%2B%3C%2Ftext%3E%3Ctext%20x%3D%22181%22%20y%3D%22115%22%20font-size%3D%2216%22%3E%E2%88%92%3C%2Ftext%3E%3Ctext%20x%3D%22215%22%20y%3D%2292%22%20text-anchor%3D%22middle%22%3EOPA2134%3C%2Ftext%3E%3Ctext%20x%3D%22215%22%20y%3D%2227%22%20text-anchor%3D%22middle%22%20fill%3D%22%23E99138%22%20font-weight%3D%22bold%22%3EU1A%3C%2Ftext%3E%3Ctext%20x%3D%22326%22%20y%3D%2275%22%20text-anchor%3D%22end%22%3EV_OUT%3C%2Ftext%3E%3Ctext%20x%3D%22125%22%20y%3D%22211%22%20text-anchor%3D%22middle%22%3EGNDA%3C%2Ftext%3E%3Ctext%20x%3D%22223%22%20y%3D%22170%22%20text-anchor%3D%22middle%22%20fill%3D%22%23648de5%22%3EUnity%20feedback%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
+Real operational amplifiers exhibit
+non-zero input bias currents.
+
+The input bias current flowing through
+the equivalent DC source resistance
+produces an input voltage error.
+
+For a unity-gain buffer, the magnitude
+of the resulting voltage error is:
+
+$$
+\boxed{|V_{IB}|=|I_B|R_{TH}}
+$$
+
+The actual voltage polarity depends
+on the direction of the bias current.
+
+#### 4.5.2 Datasheet Characteristics
+
+Reference:
+Texas Instruments SBOS058B,
+Section 5.7, pages 7-8.
+
+| Parameter | Typical | Maximum |
+|---|---:|---:|
+| Input bias current (25 °C) | ±5 pA | ±100 pA |
+| Input bias current (-40 to +85 °C) | - | ±5 nA |
+| Input offset current (25 °C) | ±2 pA | ±50 pA |
+| Input offset voltage (25 °C) | ±1 mV | ±3.5 mV |
+| Input offset voltage drift | ±2 µV/°C | - |
+
+Typical values are not guaranteed limits.
+
+Input offset current is not added
+independently to the input bias
+current error.
+
+#### 4.5.3 Effective DC Input Resistance
+Line mode:
+![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20%26quot%3Bsystem-ui%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(26%2C%2028%2C%2031\)%22%20viewBox%3D%220%200%20320%20125%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M35%2032%20H73%20M123%2032%20H213%20H302%22%2F%3E%3Crect%20x%3D%2273%22%20y%3D%2224%22%20width%3D%2250%22%20height%3D%2216%22%2F%3E%3Cpath%20d%3D%22M213%2032%20V55%20M213%2095%20V108%22%2F%3E%3Crect%20x%3D%22206%22%20y%3D%2255%22%20width%3D%2214%22%20height%3D%2240%22%20stroke%3D%22%23E99138%22%2F%3E%3Cpath%20d%3D%22M201%20108%20H225%20M205%20113%20H221%20M209%20118%20H217%22%2F%3E%3Cpath%20d%3D%22M35%2032%20V55%20M35%2095%20V108%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2255%22%20width%3D%2214%22%20height%3D%2240%22%2F%3E%3Cpath%20d%3D%22M23%20108%20H47%20M27%20113%20H43%20M31%20118%20H39%22%2F%3E%3Ccircle%20cx%3D%22213%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%20font-size%3D%2210%22%3E%3Ctext%20x%3D%2298%22%20y%3D%2215%22%20text-anchor%3D%22middle%22%3ER3%20%C2%B7%204.7%20k%CE%A9%3C%2Ftext%3E%3Ctext%20x%3D%22302%22%20y%3D%2222%22%20text-anchor%3D%22end%22%3EU1A%20\(%2B\)%3C%2Ftext%3E%3Ctext%20x%3D%22228%22%20y%3D%2272%22%20fill%3D%22%23E99138%22%3ER5%3C%2Ftext%3E%3Ctext%20x%3D%22228%22%20y%3D%2286%22%3E10%20M%CE%A9%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%2289%22%3ER1%20%C2%B7%2012%20k%CE%A9%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
+
+Hi-Z mode:
+![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20%26quot%3Bsystem-ui%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(26%2C%2028%2C%2031\)%22%20viewBox%3D%220%200%20320%20125%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M35%2032%20H73%20M123%2032%20H213%20H302%22%2F%3E%3Crect%20x%3D%2273%22%20y%3D%2224%22%20width%3D%2250%22%20height%3D%2216%22%2F%3E%3Cpath%20d%3D%22M213%2032%20V55%20M213%2095%20V108%22%2F%3E%3Crect%20x%3D%22206%22%20y%3D%2255%22%20width%3D%2214%22%20height%3D%2240%22%20stroke%3D%22%23E99138%22%2F%3E%3Cpath%20d%3D%22M201%20108%20H225%20M205%20113%20H221%20M209%20118%20H217%22%2F%3E%3Cpath%20d%3D%22M35%2032%20V55%20M35%2095%20V108%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2255%22%20width%3D%2214%22%20height%3D%2240%22%2F%3E%3Cpath%20d%3D%22M23%20108%20H47%20M27%20113%20H43%20M31%20118%20H39%22%2F%3E%3Ccircle%20cx%3D%22213%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%20font-size%3D%2210%22%3E%3Ctext%20x%3D%2298%22%20y%3D%2215%22%20text-anchor%3D%22middle%22%3ER3%20%C2%B7%204.7%20k%CE%A9%3C%2Ftext%3E%3Ctext%20x%3D%22302%22%20y%3D%2222%22%20text-anchor%3D%22end%22%3EU1A%20\(%2B\)%3C%2Ftext%3E%3Ctext%20x%3D%22228%22%20y%3D%2272%22%20fill%3D%22%23E99138%22%3ER5%3C%2Ftext%3E%3Ctext%20x%3D%22228%22%20y%3D%2286%22%3E10%20M%CE%A9%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%2289%22%3ER2%20%C2%B7%20100%20k%CE%A9%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
+
+Switch transition:
+![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20%26quot%3Bsystem-ui%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(26%2C%2028%2C%2031\)%22%20viewBox%3D%220%200%20320%20125%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M35%2032%20H73%20M123%2032%20H213%20H302%22%2F%3E%3Crect%20x%3D%2273%22%20y%3D%2224%22%20width%3D%2250%22%20height%3D%2216%22%2F%3E%3Cpath%20d%3D%22M213%2032%20V55%20M213%2095%20V108%22%2F%3E%3Crect%20x%3D%22206%22%20y%3D%2255%22%20width%3D%2214%22%20height%3D%2240%22%20stroke%3D%22%23E99138%22%2F%3E%3Cpath%20d%3D%22M201%20108%20H225%20M205%20113%20H221%20M209%20118%20H217%22%2F%3E%3Cpath%20d%3D%22M35%2032%20V45%20M35%2045%20L50%2065%22%2F%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2275%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22213%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%20font-size%3D%2210%22%3E%3Ctext%20x%3D%2298%22%20y%3D%2215%22%20text-anchor%3D%22middle%22%3ER3%20%C2%B7%204.7%20k%CE%A9%3C%2Ftext%3E%3Ctext%20x%3D%22302%22%20y%3D%2222%22%20text-anchor%3D%22end%22%3EU1A%20\(%2B\)%3C%2Ftext%3E%3Ctext%20x%3D%22228%22%20y%3D%2272%22%20fill%3D%22%23E99138%22%3ER5%3C%2Ftext%3E%3Ctext%20x%3D%22228%22%20y%3D%2286%22%3E10%20M%CE%A9%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%2289%22%3EDisconnected%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
+
+The input coupling capacitors are
+treated as open circuits under
+steady-state DC conditions.
+
+The equivalent input resistances
+are inherited from BRICK 002,
+Section 4.9.
+
+##### 4.5.3.1 LINE Mode
+
+$$
+R_{TH,LINE}=R_5\parallel(R_3+R_1)
+$$
+
+$$
+\boxed{R_{TH,LINE}\approx16672.1575\ \Omega}
+$$
+
+##### 4.5.3.2 HI-Z Mode
+
+$$
+R_{TH,HIZ}=R_5\parallel(R_3+R_2)
+$$
+
+$$
+\boxed{R_{TH,HIZ}\approx103615.1494\ \Omega}
+$$
+
+##### 4.5.3.3 Switch Transition
+
+During a break-before-make transition,
+both input branches may be disconnected.
+
+The R5 resistor maintains a DC
+reference path to GNDA.
+
+$$
+\boxed{R_{TH,OPEN}=10\ \mathrm{M\Omega}}
+$$
+
+This is a steady-state approximation.
+
+Actual switching transients depend
+on capacitance, leakage currents
+and switch transition duration.
+
+#### 4.5.4 Typical Input Bias Current Analysis
+
+$$
+I_{B,TYP}=5\cdot10^{-12}\ \mathrm A
+=5\ \mathrm{pA}
+$$
+
+$$
+|V_{IB,LINE,TYP}|=I_{B,TYP}R_{TH,LINE}
+$$
+
+$$
+\boxed{|V_{IB,LINE,TYP}|\approx0.083361\ \mu\mathrm V}
+$$
+
+$$
+|V_{IB,HIZ,TYP}|=I_{B,TYP}R_{TH,HIZ}
+$$
+
+$$
+\boxed{|V_{IB,HIZ,TYP}|\approx0.518076\ \mu\mathrm V}
+$$
+
+$$
+|V_{IB,OPEN,TYP}|=I_{B,TYP}R_{TH,OPEN}
+$$
+
+$$
+\boxed{|V_{IB,OPEN,TYP}|=50\ \mu\mathrm V}
+$$
+
+#### 4.5.5 Maximum Input Bias Current Analysis
+
+For the 25 °C reference condition:
+
+$$
+I_{B,MAX}=100\cdot10^{-12}\ \mathrm A
+=100\ \mathrm{pA}
+$$
+
+$$
+|V_{IB,LINE,MAX}|=I_{B,MAX}R_{TH,LINE}
+$$
+
+$$
+\boxed{|V_{IB,LINE,MAX}|\approx1.667216\ \mu\mathrm V}
+$$
+
+$$
+|V_{IB,HIZ,MAX}|=I_{B,MAX}R_{TH,HIZ}
+$$
+
+$$
+\boxed{|V_{IB,HIZ,MAX}|\approx10.361515\ \mu\mathrm V}
+$$
+
+$$
+|V_{IB,OPEN,MAX}|=I_{B,MAX}R_{TH,OPEN}
+$$
+
+$$
+\boxed{|V_{IB,OPEN,MAX}|=1000\ \mu\mathrm V=1\ \mathrm{mV}}
+$$
+
+#### 4.5.6 Temperature-Dependent Bias Current
+
+$$
+I_{B,TEMP,MAX}=5\cdot10^{-9}\ \mathrm A
+=5\ \mathrm{nA}
+$$
+
+##### 4.5.6.1 Bias Current Comparison
+
+$$
+K_{IB,TEMP}=
+\frac{I_{B,TEMP,MAX}}{I_{B,TYP}}
+$$
+
+$$
+\boxed{K_{IB,TEMP}=1000}
+$$
+
+##### 4.5.6.2 Temperature Range Analysis
+
+$$
+|V_{IB,LINE,TEMP}|=
+I_{B,TEMP,MAX}R_{TH,LINE}
+$$
+$$
+|V_{IB,LINE,TEMP}|=0,00008336 \ \mathrm{V} \approx 83.36 \micro V
+$$
+
+$$
+|V_{IB,HIZ,TEMP}|=
+I_{B,TEMP,MAX}R_{TH,HIZ}
+$$
+$$
+|V_{IB,HIZ,TEMP}|= 0,00051808 \ \mathrm {V} \approx 518.08 \micro V
+$$
+
+$$
+|V_{IB,OPEN,TEMP}|=
+I_{B,TEMP,MAX}R_{TH,OPEN}
+$$
+$$
+|V_{IB,OPEN,TEMP}|= 0,05 \ \mathrm {V} \approx 50000 \micro V
+$$
+
+The calculations represent bias
+current sensitivity using the
+specified reference current limits.
+
+They do not represent the actual
+temperature-dependent offset of
+an individual device.
+
+#### 4.5.7 Input Offset Voltage
+![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20%26quot%3Bsystem-ui%26quot%3B%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(26%2C%2028%2C%2031\)%22%20viewBox%3D%220%200%20350%20175%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.6%22%3E%3Cpath%20d%3D%22M15%2050%20H58%20M98%2050%20H150%20M150%2025%20V125%20L240%2075%20Z%20M240%2075%20H329%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2250%22%20r%3D%2220%22%20stroke%3D%22%23E99138%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M70%2045%20V55%20M65%2050%20H75%20M82%2050%20H91%22%20stroke%3D%22%23E99138%22%2F%3E%3Cpath%20d%3D%22M282%2075%20V144%20H129%20V100%20H150%22%20stroke%3D%22%23648de5%22%2F%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2275%22%20r%3D%223%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%20font-size%3D%2211%22%3E%3Ctext%20x%3D%2215%22%20y%3D%2237%22%3EV_IN%3C%2Ftext%3E%3Ctext%20x%3D%2278%22%20y%3D%2217%22%20text-anchor%3D%22middle%22%20fill%3D%22%23E99138%22%3EV_OS%3C%2Ftext%3E%3Ctext%20x%3D%2278%22%20y%3D%2284%22%20text-anchor%3D%22middle%22%20fill%3D%22%23E99138%22%3EOffset%20model%3C%2Ftext%3E%3Ctext%20x%3D%22158%22%20y%3D%2256%22%20font-size%3D%2216%22%3E%2B%3C%2Ftext%3E%3Ctext%20x%3D%22158%22%20y%3D%22106%22%20font-size%3D%2216%22%3E%E2%88%92%3C%2Ftext%3E%3Ctext%20x%3D%22192%22%20y%3D%2280%22%20text-anchor%3D%22middle%22%3EOPA2134%3C%2Ftext%3E%3Ctext%20x%3D%22329%22%20y%3D%2262%22%20text-anchor%3D%22end%22%3EV_OUT%3C%2Ftext%3E%3Ctext%20x%3D%22205%22%20y%3D%22163%22%20text-anchor%3D%22middle%22%20fill%3D%22%23648de5%22%3ENoise%20gain%20%3D%201%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
+Internal device mismatch produces
+an equivalent differential input
+offset voltage.
+
+For a voltage follower:
+
+$$
+A_{NG}=1
+$$
+
+$$
+V_{OUT,OS}\approx V_{OS}A_{NG}
+$$
+
+$$
+\boxed{V_{OUT,OS,TYP}\approx\pm1\ \mathrm{mV}}
+$$
+
+$$
+\boxed{V_{OUT,OS,MAX}\approx\pm3.5\ \mathrm{mV}}
+$$
+
+The maximum offset voltage applies
+to the 25 °C datasheet reference
+condition.
+
+#### 4.5.8 Input Offset Voltage Drift
+
+The typical input offset voltage
+drift magnitude is:
+
+$$
+\alpha_{OS}=2\ \mu\mathrm V/^\circ\mathrm C
+$$
+
+For an assumed temperature
+variation from 25 °C to 85 °C:
+
+$$
+\Delta T=85-25
+$$
+
+$$
+|\Delta V_{OS}|=\alpha_{OS}|\Delta T|
+$$
+$$
+|\Delta V_{OS}|= 120 \micro V
+$$
+
+This simplified linear model uses
+the typical offset voltage drift.
+
+It does not establish a guaranteed
+maximum offset over temperature.
+
+#### 4.5.9 Combined DC Offset Analysis
+
+A conservative 25 °C reference model
+assumes that input bias current and
+input offset voltage errors have
+the same polarity.
+
+$$
+|V_{DC,MAX}|\approx
+|V_{OS,MAX}|+|I_{B,MAX}|R_{TH}
+$$
+##### 4.5.9.1 LINE Mode
+
+$$
+|V_{DC,LINE,MAX}|\approx
+|V_{OS,MAX}|+|V_{IB,LINE,MAX}|
+$$
+
+$$
+|V_{IB,LINE,MAX}|\approx
+1.667216\ \mu\mathrm V
+=0.001667216\ \mathrm{mV}
+$$
+
+$$
+|V_{DC,LINE,MAX}|\approx
+3.5+0.001667216
+$$
+
+$$
+\boxed{|V_{DC,LINE,MAX}|\approx
+3.501667\ \mathrm{mV}}
+$$
+
+##### 4.5.9.2 HI-Z Mode
+
+$$
+|V_{DC,HIZ,MAX}|\approx
+|V_{OS,MAX}|+|V_{IB,HIZ,MAX}|
+$$
+
+$$
+|V_{IB,HIZ,MAX}|\approx
+10.361515\ \mu\mathrm V
+=0.010361515\ \mathrm{mV}
+$$
+
+$$
+|V_{DC,HIZ,MAX}|\approx
+3.5+0.010361515
+$$
+
+$$
+\boxed{|V_{DC,HIZ,MAX}|\approx
+3.510362\ \mathrm{mV}}
+$$
+
+##### 4.5.9.3 Switch Transition
+
+$$
+|V_{DC,OPEN,MAX}|\approx
+|V_{OS,MAX}|+|V_{IB,OPEN,MAX}|
+$$
+
+$$
+|V_{IB,OPEN,MAX}|=
+1000\ \mu\mathrm V
+=1\ \mathrm{mV}
+$$
+
+$$
+|V_{DC,OPEN,MAX}|\approx3.5+1
+$$
+
+$$
+\boxed{|V_{DC,OPEN,MAX}|\approx
+4.5\ \mathrm{mV}}
+$$
+
+The combined DC offset model excludes:
+
+- External protection diode leakage
+- Coupling capacitor leakage
+- PCB surface leakage
+- Finite input impedance
+- Feedback path resistance
+- Resistor tolerance
+- Supply voltage variation
+- Common-mode rejection limitations
+- Switching transients
+
+The external protection network
+will be included in the subsequent
+combined worst-case analysis.
+
+Final R5 component approval
+remains pending.
+
+$$
+\boxed{V_{IB,LINE,TYP}\approx0.083361\ \mu\mathrm V}
+$$
+
+$$
+\boxed{V_{IB,HIZ,TYP}\approx0.518076\ \mu\mathrm V}
+$$
+
+$$
+\boxed{V_{IB,OPEN,TYP}=50\ \mu\mathrm V}
+$$
+
+$$
+\boxed{V_{IB,LINE,MAX}\approx1.667216\ \mu\mathrm V}
+$$
+
+$$
+\boxed{V_{IB,HIZ,MAX}\approx10.361515\ \mu\mathrm V}
+$$
+
+$$
+\boxed{V_{IB,OPEN,MAX}=1000\ \mu\mathrm V}
+$$
+
+$$
+\boxed{K_{IB,TEMP}=1000}
+$$
+
+$$
+\boxed{V_{IB,LINE,TEMP}\approx0.083361\ \mathrm{mV}}
+$$
+
+$$
+\boxed{V_{IB,HIZ,TEMP}\approx0.518076\ \mathrm{mV}}
+$$
+
+$$
+\boxed{V_{IB,OPEN,TEMP}=50\ \mathrm{mV}}
+$$
+
+$$
+\boxed{\Delta T=60\ ^\circ\mathrm C}
+$$
+
+$$
+\boxed{|\Delta V_{OS}|=120\ \mu\mathrm V}
+$$
+
+$$
+\boxed{V_{DC,LINE,MAX}\approx3.501667\ \mathrm{mV}}
+$$
+
+$$
+\boxed{V_{DC,HIZ,MAX}\approx3.510362\ \mathrm{mV}}
+$$
+
+$$
+\boxed{V_{DC,OPEN,MAX}\approx4.5\ \mathrm{mV}}
+$$
+
+#### 4.5.10 Engineering Evaluation
+
+The input bias current analysis
+produces the following voltage
+error magnitudes:
+
+| Mode | 5 pA | 100 pA | 5 nA |
+|---|---:|---:|---:|
+| LINE | 0.083361 µV | 1.667216 µV | 83.360787 µV |
+| HI-Z | 0.518076 µV | 10.361515 µV | 518.075747 µV |
+| OPEN | 50 µV | 1000 µV | 50000 µV |
+
+Under the 25 °C reference conditions,
+the intrinsic input offset voltage
+dominates the evaluated operational
+amplifier DC error sources during
+normal LINE and HI-Z operation.
+
+The combined DC offset reference
+model produces the following results:
+
+| Mode | Combined DC offset magnitude |
+|---|---:|
+| LINE | 3.501667 mV |
+| HI-Z | 3.510362 mV |
+| OPEN | 4.5 mV |
+
+The 10 MΩ bias return resistor
+maintains a DC reference path during
+a break-before-make switch transition.
+
+However, the high equivalent input
+resistance increases sensitivity to
+external leakage currents.
+
+##### Cross-Brick Leakage Sensitivity
+
+Using the hypothetical net diode
+leakage current from BRICK 002:
+
+$$
+I_{LEAK}=0.5\ \mu\mathrm A
+$$
+
+$$
+V_{LEAK,OPEN}=I_{LEAK}R_5
+$$
+
+$$
+\boxed{V_{LEAK,OPEN}=5\ \mathrm V}
+$$
+
+The ratio between the hypothetical
+diode leakage error and the maximum
+25 °C bias current error is:
+
+$$
+K_{LEAK/IB}=\frac{5}{0.001}
+$$
+
+$$
+\boxed{K_{LEAK/IB}=5000}
+$$
+
+This simplified steady-state model
+does not predict the actual voltage
+during a switching transition.
+
+The external protection network may
+dominate the total input DC error.
+
+Further verification is required:
+
+- External diode leakage mismatch
+- Coupling capacitor leakage
+- PCB surface leakage
+- Actual input bias current
+- Actual operating temperature
+- Switch transition duration
+- Input node capacitance
+- Switching noise and audible pops
+- Combined common-mode headroom
+- Alternative R5 resistance values
+
+The 10 MΩ resistor remains a
+preliminary component candidate.
+
+Preliminary mathematical analysis
+completed.
+
+Final component approval remains
+pending.
 ### 4.6 Input Impedance Analysis
 ### 4.7 Output Isolation Resistor
 ### 4.8 Potentiometer Attenuation Analysis
