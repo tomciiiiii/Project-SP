@@ -78,7 +78,6 @@ Whenever possible, decisions will be supported by:
 - References to original service manuals
 
 ---
-
 ## Repository Structure
 
 The repository is organized into three major domains:
@@ -94,22 +93,10 @@ The theoretical documentation provides the scientific
 and technical foundation, while the Engineering
 Notebook documents the actual design process.
 
-The following structure represents the intended
-repository architecture. Entries marked [planned]
-have not yet been implemented or verified.
+### Current Repository Structure
 
 ```text
 Project-SP/
-│
-├── README.md
-├── LICENSE
-├── .gitignore
-│
-├── Engineering_Notebook/
-│   ├── 001_Input_Stage.md
-│   ├── 002_Input_Protection.md
-│   ├── 003_Input_Gain_Control.md
-│   └── ...                         [planned]
 │
 ├── analog/
 │   ├── 00_input/
@@ -135,39 +122,69 @@ Project-SP/
 │   ├── 16_Pitch_Shifting.md
 │   └── 17_Interpolation.md
 │
+├── docs/
+│   ├── 01_Design_Goals.md
+│   ├── 01_System_Architecture.md
+│   ├── 02_Project_Philosophy.md
+│   └── 03_Roadmap.md
+│
+├── Engineering_Notebook/
+│   ├── 001_Input_Stage.md
+│   ├── 002_Input_Protection.md
+│   └── 003_Input_Gain.md
+│
+├── hardware/
+│   └── Project-SP/
+│       ├── 01_Input_Stage.kicad_sch
+│       ├── 02_Input_Gain.kicad_sch
+│       ├── Project-SP.kicad_pcb
+│       ├── Project-SP.kicad_pro
+│       └── Project-SP.kicad_sch
+│
 ├── output/
 │   ├── 18_DAC.md
 │   ├── 19_Reconstruction_Filter.md
 │   └── 20_Output_Stage.md
 │
-├── docs/
-│   ├── Theory/
-│   ├── Service_Manual_Notes/
-│   ├── Analog/
-│   ├── ADC/
-│   ├── DSP/
-│   ├── DAC/
-│   └── Measurements/
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+Local application settings, temporary files
+and repository maintenance files are omitted
+from this overview.
+
+### Planned Repository Extensions
+
+```text
+Project-SP/
 │
 ├── hardware/
-│   ├── Project-SP/
-│   │   ├── Project-SP.kicad_pro
-│   │   ├── Project-SP.kicad_sch
-│   │   ├── Subschematics
-│   │   └── PCB files               [planned]
-│   │
-│   └── BOM/                        [planned]
+│   └── BOM/
 │
-├── firmware/                       [planned]
+├── firmware/
 │
-├── media/                          [planned]
+├── media/
 │
-└── tests/                          [planned]
+└── tests/
     ├── simulations/
     ├── measurements/
     ├── validation/
     └── audio/
 ```
+
+These directories will be introduced as the
+corresponding development stages are reached.
+
+The existence of a KiCad project or PCB file
+does not indicate completed hardware design
+or experimental validation.
+
+The repository structure evolves alongside
+the engineering development process.
+
+---
 
 ## Engineering Methodology
 
@@ -223,6 +240,17 @@ The notebook is a living engineering document.
 Preliminary calculations do not represent final
 component approval or experimental validation.
 ---
+
+### Engineering Notebook Progress
+
+| BRICK | Functional Unit | Status |
+|---|---|---|
+| 001 | [Input Stage](Engineering_Notebook/001_Input_Stage.md) | Preliminary mathematical analysis completed |
+| 002 | [Input Protection](Engineering_Notebook/002_Input_Protection.md) | Preliminary mathematical analysis completed |
+| 003 | [Input Gain Control](Engineering_Notebook/003_Input_Gain.md) | Mathematical verification in progress |
+
+Experimental verification and final design
+approval remain pending for all BRICKs.
 
 ## Current Status
 
