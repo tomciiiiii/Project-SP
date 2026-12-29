@@ -81,67 +81,208 @@ Whenever possible, decisions will be supported by:
 
 ## Repository Structure
 
+The repository is organized into three major domains:
+
+- Theoretical knowledge
+- Engineering research and mathematical verification
+- Hardware and firmware implementation
+
+The Engineering Notebook represents the central
+design record of Project SP.
+
+The theoretical documentation provides the scientific
+and technical foundation, while the Engineering
+Notebook documents the actual design process.
+
+The following structure represents the intended
+repository architecture. Entries marked [planned]
+have not yet been implemented or verified.
+
+```text
+Project-SP/
+│
+├── README.md
+├── LICENSE
+├── .gitignore
+│
+├── Engineering_Notebook/
+│   ├── 001_Input_Stage.md
+│   ├── 002_Input_Protection.md
+│   ├── 003_Input_Gain_Control.md
+│   └── ...                         [planned]
+│
+├── analog/
+│   ├── 00_input/
+│   │   ├── 01_Input_Interface.md
+│   │   ├── 02_Operational_Amplifier.md
+│   │   ├── 03_Input_Protection.md
+│   │   ├── 04_Gain_Stage.md
+│   │   └── 05_Anti_Alias_Filter.md
+│   │
+│   └── 01_conversion/
+│       ├── 06_Sample_And_Hold.md
+│       ├── 07_ADC_Introduction.md
+│       ├── 08_SAR_ADC.md
+│       ├── 09_Quantization.md
+│       ├── 10_Dither.md
+│       ├── 11_Sampling_Rate.md
+│       ├── 12_Clock.md
+│       └── 13_Jitter.md
+│
+├── digital/
+│   ├── 14_Digital_Audio_Memory.md
+│   ├── 15_Sample_Playback.md
+│   ├── 16_Pitch_Shifting.md
+│   └── 17_Interpolation.md
+│
+├── output/
+│   ├── 18_DAC.md
+│   ├── 19_Reconstruction_Filter.md
+│   └── 20_Output_Stage.md
+│
+├── docs/
+│   ├── Theory/
+│   ├── Service_Manual_Notes/
+│   ├── Analog/
+│   ├── ADC/
+│   ├── DSP/
+│   ├── DAC/
+│   └── Measurements/
+│
+├── hardware/
+│   ├── Project-SP/
+│   │   ├── Project-SP.kicad_pro
+│   │   ├── Project-SP.kicad_sch
+│   │   ├── Subschematics
+│   │   └── PCB files               [planned]
+│   │
+│   └── BOM/                        [planned]
+│
+├── firmware/                       [planned]
+│
+├── media/                          [planned]
+│
+└── tests/                          [planned]
+    ├── simulations/
+    ├── measurements/
+    ├── validation/
+    └── audio/
 ```
-analog/00_input/
-    01_Input_Interface.md
-    02_Operational_Amplifier.md
-    03_Input_Protection.md
-    04_Gain_Stage.md
-    05_Anti_Alias_Filter.md
 
-analog/01_conversion/
-    06_Sample_And_Hold.md
-    07_ADC_Introduction.md
-    08_SAR_ADC.md
-    09_Quantization.md
-    10_Dither.md
-    11_Sampling_Rate.md
-    12_Clock.md
-    13_Jitter.md
+## Engineering Methodology
 
-digital/
-    14_Digital_Audio_Memory.md
-    15_Sample_Playback.md
-    16_Pitch_Shifting.md
-    17_Interpolation.md
+Project SP follows a structured, iterative
+engineering development process.
 
-output/
-    18_DAC.md
-    19_Reconstruction_Filter.md
-    20_Output_Stage.md
+Each functional design unit, referred to as
+a BRICK, progresses through the following stages:
 
+1. Theory and research
+2. Preliminary circuit design
+3. Mathematical verification
+4. Worst-case analysis
+5. Simulation
+6. Prototype implementation
+7. Experimental verification
+8. Design approval
 
-docs/
-    Theory
-    Service Manual Notes
-    Analog
-    ADC
-    DSP
-    DAC
-    Measurements
+If a design requirement is not satisfied,
+the corresponding BRICK returns to the
+appropriate development stage.
 
-hardware/
-    Schematics
-    PCB
+Every engineering decision must be traceable
+to its theoretical, mathematical or
+experimental justification.
 
-firmware/
+No resistor without a reason.
+No capacitor without a reason.
+No IC without a reason.
 
-media/
+Understanding before implementation.
 
-tests/
-```
+### Engineering Notebook
 
+The Engineering Notebook documents the actual
+development process of Project SP.
+
+Each functional design unit is referred to as
+a BRICK.
+
+Every BRICK contains:
+
+- Design objectives
+- Component selection
+- Design parameters
+- Mathematical verification
+- Engineering decisions
+- Experimental verification
+- Technical references
+
+The notebook is a living engineering document.
+
+Preliminary calculations do not represent final
+component approval or experimental validation.
 ---
 
 ## Current Status
 
-- [x] Project created
-- [x] Engineering notebook started
-- [x] Original SP-1200 service manual available
-- [x] Daisy Seed 3 development board ordered
-- [ ] Analog front-end
-- [ ] Prototype v0.1
+Last updated: 2026-12-29
 
+### Project Milestones
+
+- [x] Project repository created
+- [x] Theoretical documentation structure established
+- [x] Engineering Notebook established
+- [x] Original SP-1200 service manual available
+- [x] Daisy Seed 3 development platform ordered
+- [x] Preliminary analog input architecture
+- [ ] Complete analog front-end design
+- [ ] Circuit simulation
+- [ ] Prototype v0.1
+- [ ] Experimental verification
+
+### Engineering Notebook Progress
+
+| BRICK | Functional Unit | Status |
+|---|---|---|
+| 001 | Input Stage | Preliminary mathematical analysis completed |
+| 002 | Input Protection | Preliminary mathematical analysis completed |
+| 003 | Input Gain Control | Mathematical verification in progress |
+
+### BRICK 003 Progress
+
+- [x] 4.1 Voltage Follower Theory
+- [x] 4.2 Operational Amplifier Characteristics
+- [x] 4.3 Input Common-Mode Voltage Analysis
+- [x] 4.4 Output Voltage Swing
+- [x] 4.5 Input Bias Current and DC Offset
+- [ ] 4.6 Input Impedance Analysis
+- [ ] 4.7 Output Isolation Resistor
+- [ ] 4.8 Potentiometer Attenuation Analysis
+- [ ] 4.9 Output Impedance Analysis
+- [ ] 4.10 Thermal Noise Analysis
+- [ ] 4.11 Operational Amplifier Noise
+- [ ] 4.12 Gain Bandwidth Product
+- [ ] 4.13 Slew Rate Analysis
+- [ ] 4.14 Power Supply Decoupling
+- [ ] 4.15 Power Consumption and Thermal Analysis
+- [ ] 4.16 Stability and Capacitive Loading
+- [ ] 4.17 Worst-Case Analysis
+- [ ] 4.18 Protection Circuit Compatibility
+
+Preliminary mathematical progress: 5/18 (27.78%)
+
+### Open Engineering Questions
+
+- Final analog supply voltage selection
+- OPA2134 common-mode compatibility
+- BAT42 reverse voltage and leakage behaviour
+- Final bias return resistor selection
+- Combined worst-case operating conditions
+- Experimental validation of theoretical models
+
+All current component selections remain subject
+to final engineering approval.
 ---
 
 ## Long-term Goal
